@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — Refundly</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0a0e17;
+            min-height: 100vh;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .card {
+            max-width: 600px;
+            width: 100%;
+            margin: 0 auto;
+            background: #111827;
+            border-radius: 48px;
+            padding: 35px 32px 25px;
+            border: 1px solid #1f2937;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(59, 130, 246, 0.03);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -60%;
+            left: -60%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 20%, rgba(59, 130, 246, 0.04), transparent 60%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .card>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 800;
+            color: white;
+            box-shadow: 0 4px 16px rgba(59, 130, 246, 0.2);
+        }
+
+        .logo-text {
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .logo-text span {
+            color: #3b82f6;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .badge {
+            background: rgba(16, 185, 129, 0.12);
+            color: #10b981;
+            padding: 5px 14px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 600;
+            border: 1px solid rgba(16, 185, 129, 0.12);
+        }
+
+        .logout-btn {
+            background: none;
+            border: none;
+            color: #4b5563;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+        }
+
+        .logout-btn:hover {
+            color: #d1d5db;
+        }
+
+        /* ===== GREETING ===== */
+        .greeting {
+            margin-bottom: 20px;
+        }
+
+        .greeting h2 {
+            color: white;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .greeting h2 span {
+            color: #3b82f6;
+        }
+
+        .greeting p {
+            color: #6b7280;
+            font-size: 14px;
+            margin-top: 2px;
+        }
+
+        /* ===== GIVEAWAY BANNER ===== */
+        .giveaway-banner {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            border-radius: 18px;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .giveaway-banner::before {
+            content: '🎁';
+            position: absolute;
+            right: -10px;
+            top: -20px;
+            font-size: 70px;
+            opacity: 0.08;
+        }
+
+        .giveaway-banner:hover {
+            transform: scale(1.02);
+        }
+
+        .giveaway-banner .left .label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 600;
+        }
+
+        .giveaway-banner .left .title {
+            font-size: 18px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .giveaway-banner .right .amount {
+            font-size: 22px;
+            font-weight: 900;
+            color: white;
+        }
+
+        .giveaway-banner .right .sub {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* ===== STATS ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: #1a2332;
+            border-radius: 16px;
+            padding: 16px 14px;
+            border: 1px solid #243044;
+            transition: 0.3s;
+        }
+
+        .stat-card:hover {
+            border-color: #3b82f6;
+        }
+
+        .stat-card .number {
+            font-size: 24px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .stat-card .number.gold {
+            color: #f59e0b;
+        }
+        .stat-card .number.green {
+            color: #10b981;
+        }
+        .stat-card .number.blue {
+            color: #3b82f6;
+        }
+        .stat-card .number.purple {
+            color: #8b5cf6;
+        }
+
+        .stat-card .label {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 2px;
+        }
+
+        /* ===== PAYOUT ===== */
+        .payout-box {
+            background: linear-gradient(135deg, #1a2332, #243044);
+            border-radius: 16px;
+            padding: 18px 20px;
+            margin-bottom: 20px;
+            border: 1px solid #2d3748;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .payout-box .left .label {
+            font-size: 12px;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .payout-box .left .amount {
+            font-size: 24px;
+            font-weight: 800;
+            color: #f59e0b;
+            margin-top: 2px;
+        }
+
+        .payout-box .right .date {
+            font-size: 14px;
+            color: #d1d5db;
+            font-weight: 600;
+        }
+
+        .payout-box .right .countdown {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .payout-box .right .countdown span {
+            color: #3b82f6;
+            font-weight: 600;
+        }
+
+        /* ===== HISTORY ===== */
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .section-title h
